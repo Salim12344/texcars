@@ -6,15 +6,15 @@ import ProductCard from '../components/ProductCard'
 export default function Shop() {
   const [allCars, setAllCars] = useState([])
   const [loading, setLoading] = useState(false)
-
+const BASE_URL= import.meta.env.BASE_URL
     const images = Object.values(ASSETS);
 
   const fetchCars = async () => {
     setLoading(true)
     toast.loading("Fetching cars, please wait...", {id: "123"})
     try {
-      const res = await fetch(`https://688cb598cd9d22dda5ce2f0d.mockapi.io/api/cars`)
-      const data = await res.json()
+      const res = await fetch()
+      const data = await res.json(BASE_URL)
       setAllCars(data)
       toast.dismiss("123")
       console.log({ data })

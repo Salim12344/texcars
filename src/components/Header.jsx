@@ -14,6 +14,10 @@ export default function Header() {
     useEffect(() => {
 
         window.scrollTo(0, 0)
+        //cleanup function
+        return () => {
+            setNavOpen(false)
+        }
     }, [location.pathname]);
 
     const navLinks = [
@@ -36,9 +40,9 @@ export default function Header() {
                 <nav className={`flex-1 bg-backdrop md:bg-white w-full absolute md:static top-full ${navOpen ? "left-0" : "left-full"} container mx-auto flex md:flex-row flex-col justify-between items-center gap-4`}>
                     {
                         navLinks.map((link) => (
-                            (link.path === "/contact") ?
-                            <a className='text-primary font-semibold hover:text-white hover:bg-[#e11836] py-2 px-4 rounded-md' key={link.id} href={link.path}>{link.name}</a>
-                            :
+                            // (link.path === "/contact") ?
+                            // <a className='text-primary font-semibold hover:text-white hover:bg-[#e11836] py-2 px-4 rounded-md' key={link.id} href={link.path}>{link.name}</a>
+                            // :
                             <Link className='text-primary font-semibold hover:text-white hover:bg-[#e11836] py-2 px-4 rounded-md' key={link.id} to={link.path}>{link.name}</Link>
                         ))
                     }
